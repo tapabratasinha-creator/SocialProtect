@@ -1,4 +1,4 @@
-# 🛡️ SocialProtect
+# SocialProtect
 
 ### Detect scams before they cost you.
 
@@ -6,11 +6,11 @@ SocialProtect is an AI-assisted scam detection and intelligence platform designe
 
 It analyzes suspicious messages, screenshots, payment details, social-media information, and website links to identify common fraud patterns such as task scams, fake investment schemes, advance-fee fraud, impersonation, phishing, fake rewards, courier scams, and other social-engineering attacks.
 
-> ⚠️ SocialProtect is a risk-assessment and awareness tool. Its results are advisory and should not be treated as definitive proof that a person, account, website, or organization is fraudulent.
+>  SocialProtect is a risk-assessment and awareness tool. Its results are advisory and should not be treated as definitive proof that a person, account, website, or organization is fraudulent.
 
 ---
 
-## 🚨 The Problem
+## The Problem
 
 Online scams are becoming increasingly convincing.
 
@@ -36,7 +36,7 @@ SocialProtect aims to provide an additional layer of protection before the user 
 
 ---
 
-# 💡 Our Solution
+# Our Solution
 
 SocialProtect combines multiple layers of analysis instead of relying on a single keyword or rule.
 
@@ -58,9 +58,9 @@ The goal is simple:
 
 ---
 
-# ⭐ Key Features
+#  Key Features
 
-## 🧠 1. AI Scam Analysis
+## 1. AI Scam Analysis
 
 SocialProtect uses AI-based contextual analysis to identify suspicious patterns.
 
