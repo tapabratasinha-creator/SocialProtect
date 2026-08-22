@@ -57,41 +57,31 @@ The goal is simple:
 > **Give users useful warning signals before they pay, click, or share sensitive information.**
 
 ---
-Key Features
-AI Scam Detection
+## **Key Features**
 
+### **AI Scam Detection**
 Analyzes the context of suspicious messages to identify scams such as task fraud, phishing, fake investments, impersonation, fake rewards, and advance-fee scams.
 
-Screenshot Analysis
-
+### **Screenshot Analysis**
 Analyzes uploaded screenshots from social media, messaging apps, payment requests, job offers, investment schemes, and suspicious websites.
 
-Payment Intelligence
-
+### **Payment Intelligence**
 Extracts UPI IDs, phone numbers, payment instructions, and QR-code payment information as supporting evidence.
 
-Website Intelligence
-
+### **Website Intelligence**
 Detects URLs and analyzes available website signals, redirects, HTTPS usage, page information, and surrounding scam context.
 
-Scam Intelligence Graph
-
+### **Scam Intelligence Graph**
 Connects UPI IDs, phone numbers, social handles, URLs, and other entities to identify relationships and potential scam campaigns.
 
-Explainable Risk Assessment
+### **Explainable Risk Assessment**
+Provides a **0–100 risk score**, verdict, suspected scam type, detected evidence, reasoning, and recommended action.
 
-Provides a 0–100 risk score, verdict, suspected scam type, detected evidence, reasoning, and recommended action.
-
-Resilient Detection
-
+### **Resilient Detection**
 Combines multiple detection layers so the assessment does not depend on a single keyword, rule, or data source.
 
-Safety-First Guidance
-
+### **Safety-First Guidance**
 Provides clear recommendations to help users avoid payments, suspicious links, OTP sharing, and other risky actions.
 
-Responsive & Fast
-
-Designed for a smooth, intuitive experience across desktop and mobile, with interactive scanning and clearly presented results.
-Earn ₹5,000 every day by liking videos.
-Pay a refundable ₹500 security deposit to activate your account.
+### **Responsive & Fast**
+Designed for a smooth, intuitive experience across **desktop and mobile**, with interactive scanning and clearly presented results.
