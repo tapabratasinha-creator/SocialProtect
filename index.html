@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>SocialProtect — Scam Detection</title>
+
+<style>
+:root{
+    --bg:#07111f;
+    --bg2:#0b1728;
+    --card:rgba(15,27,45,.78);
+    --card2:rgba(20,36,59,.75);
+    --border:rgba(148,163,184,.13);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --green:#22c55e;
+    --green2:#16a34a;
+    --red:#ef4444;
+    --orange:#f97316;
+    --yellow:#facc15;
+    --blue:#38bdf8;
+    --shadow:0 24px 70px rgba(0,0,0,.35);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    color:var(--text);
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(34,197,94,.10),transparent 28%),
+        radial-gradient(circle at 90% 0%,rgba(56,189,248,.10),transparent 25%),
+        linear-gradient(145deg,var(--bg),var(--bg2));
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:40px 40px;
+    mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+.container{
+    width:min(1180px,calc(100% - 32px));
+    margin:0 auto;
+}
+
+.header{
+    padding:28px 0 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo{
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    font-size:24px;
+    background:linear-gradient(135deg,#22c55e,#06b6d4);
+    box-shadow:0 0 35px rgba(34,197,94,.25);
+}
+
+.brand-title{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:-.7px;
+    line-height:1.05;
+}
+
+.brand-sub{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+.status-pill{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 13px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:rgba(15,23,42,.65);
+    color:#cbd5e1;
+    font-size:12px;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 12px var(--green);
+}
+
+.hero{
+    padding:50px 0 28px;
+    text-align:center;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid rgba(34,197,94,.2);
+    background:rgba(34,197,94,.08);
+    color:#86efac;
+    border-radius:999px;
+    padding:8px 13px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    margin:0;
+    font-size:clamp(38px,6vw,72px);
+    line-height:1;
+    letter-spacing:-4px;
+    font-weight:900;
+}
+
+.hero h1 span{
+    background:linear-gradient(90deg,#fff,#86efac,#67e8f9);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:720px;
+    margin:19px auto 0;
+    color:var(--muted);
+    line-height:1.7;
+    font-size:16px;
+}
+
+.scanner{
+    display:grid;
+    grid-template-columns:1.35fr .75fr;
+    gap:20px;
+    align-items:start;
+    margin-top:26px;
+}
+
+.card{
+    border:1px solid var(--border);
+    background:var(--card);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+}
+
+.input-card{
+    padding:24px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    margin:0;
+    font-size:18px;
+}
+
+.section-title p{
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.label{
+    display:block;
+    color:#cbd5e1;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.select-wrap{
+    position:relative;
+    margin-bottom:18px;
+}
+
+select,
+textarea{
+    width:100%;
+    color:white;
+    background:#0b1728;
+    border:1px solid rgba(148,163,184,.18);
+    border-radius:14px;
+    outline:none;
+    transition:.2s ease;
+}
+
+select{
+    padding:14px 15px;
+    appearance:none;
+}
+
+.select-wrap::after{
+    content:"⌄";
+    position:absolute;
+    right:15px;
+    top:10px;
+    pointer-events:none;
+    color:#94a3b8;
+    font-size:20px;
+}
+
+textarea{
+    min-height:210px;
+    resize:vertical;
+    padding:16px;
+    line-height:1.65;
+    font-size:14px;
+}
+
+select:focus,
+textarea:focus{
+    border-color:rgba(34,197,94,.65);
+    box-shadow:0 0 0 4px rgba(34,197,94,.08);
+}
+
+.text-tools{
+    display:flex;
+    justify-content:space-between;
+    color:#64748b;
+    font-size:11px;
+    margin-top:7px;
+}
+
+.drop-zone{
+    margin-top:18px;
+    border:1.5px dashed rgba(148,163,184,.25);
+    background:rgba(15,23,42,.45);
+    border-radius:17px;
+    padding:19px;
+    text-align:center;
+    transition:.2s ease;
+    cursor:pointer;
+}
+
+.drop-zone:hover,
+.drop-zone.dragging{
+    border-color:rgba(34,197,94,.6);
+    background:rgba(34,197,94,.06);
+}
+
+.upload-icon{
+    font-size:28px;
+    margin-bottom:7px;
+}
+
+.drop-title{
+    font-weight:700;
+    font-size:13px;
+}
+
+.drop-sub{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.file-name{
+    margin-top:10px;
+    color:#86efac;
+    font-size:12px;
+    word-break:break-all;
+}
+
+#fileInput{
+    display:none;
+}
+
+.scan-btn{
+    width:100%;
+    border:0;
+    margin-top:18px;
+    padding:15px 18px;
+    border-radius:15px;
+    font-size:15px;
+    font-weight:800;
+    color:#03110a;
+    background:linear-gradient(135deg,#4ade80,#22c55e);
+    cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+    box-shadow:0 14px 35px rgba(34,197,94,.2);
+}
+
+.scan-btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.05);
+    box-shadow:0 18px 42px rgba(34,197,94,.28);
+}
+
+.scan-btn:disabled{
+    cursor:not-allowed;
+    transform:none;
+    filter:grayscale(.2);
+    background:#334155;
+    color:#94a3b8;
+    box-shadow:none;
+}
+
+.examples{
+    margin-top:14px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.example-btn{
+    border:1px solid var(--border);
+    background:rgba(15,23,42,.55);
+    color:#cbd5e1;
+    border-radius:999px;
+    padding:7px 10px;
+    cursor:pointer;
+    font-size:11px;
+    transition:.15s ease;
+}
+
+.example-btn:hover{
+    border-color:rgba(34,197,94,.4);
+    color:#86efac;
+}
+
+.info-card{
+    padding:24px;
+}
+
+.feature{
+    display:flex;
+    gap:12px;
+    margin-bottom:19px;
+}
+
+.feature:last-child{
+    margin-bottom:0;
+}
+
+.feature-icon{
+    min-width:38px;
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:#0b1728;
+    border:1px solid var(--border);
+}
+
+.feature h3{
+    font-size:13px;
+    margin:0 0 4px;
+}
+
+.feature p{
+    margin:0;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.55;
+}
+
+.loading-card{
+    display:none;
+    margin-top:20px;
+    padding:24px;
+}
+
+.loading-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.loading-title{
+    font-weight:800;
+}
+
+.loading-percent{
+    color:#86efac;
+    font-weight:800;
+}
+
+.progress{
+    height:8px;
+    border-radius:999px;
+    background:#0b1728;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#22c55e,#38bdf8);
+    transition:width .35s ease;
+    box-shadow:0 0 18px rgba(34,197,94,.45);
+}
+
+.scan-stages{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-top:15px;
+}
+
+.stage{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px;
+    text-align:center;
+    color:#64748b;
+    font-size:10px;
+    transition:.25s ease;
+}
+
+.stage.active{
+    color:#86efac;
+    border-color:rgba(34,197,94,.25);
+    background:rgba(34,197,94,.06);
+}
+
+.stage.done{
+    color:#cbd5e1;
+    border-color:rgba(56,189,248,.18);
+}
+
+.error{
+    display:none;
+    margin-top:18px;
+    border:1px solid rgba(239,68,68,.25);
+    background:rgba(127,29,29,.18);
+    color:#fecaca;
+    padding:14px;
+    border-radius:14px;
+    font-size:13px;
+}
+
+.results{
+    display:none;
+    margin-top:22px;
+    padding-bottom:50px;
+}
+
+.result-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    padding:24px;
+}
+
+.result-heading h2{
+    margin:0;
+    font-size:22px;
+}
+
+.result-heading p{
+    margin:6px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.verdict{
+    padding:9px 15px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:900;
+    border:1px solid transparent;
+}
+
+.verdict.scam{
+    background:rgba(239,68,68,.14);
+    border-color:rgba(239,68,68,.3);
+    color:#fca5a5;
+}
+
+.verdict.high{
+    background:rgba(249,115,22,.14);
+    border-color:rgba(249,115,22,.3);
+    color:#fdba74;
+}
+
+.verdict.suspicious{
+    background:rgba(250,204,21,.12);
+    border-color:rgba(250,204,21,.28);
+    color:#fde68a;
+}
+
+.verdict.safe{
+    background:rgba(34,197,94,.12);
+    border-color:rgba(34,197,94,.3);
+    color:#86efac;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:20px;
+}
+
+.score-card{
+    padding:24px;
+}
+
+.score-label{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+}
+
+.score-row{
+    display:flex;
+    align-items:end;
+    gap:7px;
+    margin-top:5px;
+}
+
+.score-number{
+    font-size:54px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-3px;
+}
+
+.score-max{
+    color:#64748b;
+    padding-bottom:7px;
+}
+
+.score-track{
+    margin-top:18px;
+    height:9px;
+    background:#0b1728;
+    border-radius:999px;
+    overflow:hidden;
+}
+
+.score-fill{
+    height:100%;
+    width:0;
+    transition:width 1s ease;
+    background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);
+}
+
+.signal-card{
+    padding:24px;
+}
+
+.signal-title{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:700;
+}
+
+.signal-value{
+    margin-top:7px;
+    font-size:18px;
+    font-weight:800;
+}
+
+.detail-card{
+    padding:24px;
+}
+
+.detail-card h3{
+    margin:0;
+    font-size:15px;
+}
+
+.detail-card p{
+    margin:10px 0 0;
+    color:#cbd5e1;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.evidence-list{
+    margin:15px 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:9px;
+}
+
+.evidence-list li{
+    padding:11px 12px;
+    border-radius:11px;
+    background:#0b1728;
+    border:1px solid var(--border);
+    color:#cbd5e1;
+    font-size:12px;
+}
+
+.entity-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:15px;
+}
+
+.entity{
+    padding:13px;
+    background:#0b1728;
+    border:1px solid var(--border);
+    border-radius:13px;
+    min-width:0;
+}
+
+.entity-label{
+    color:#64748b;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.entity-value{
+    margin-top:6px;
+    font-size:12px;
+    color:#e2e8f0;
+    overflow-wrap:anywhere;
+}
+
+.website-list{
+    display:grid;
+    gap:10px;
+    margin-top:15px;
+}
+
+.website{
+    padding:14px;
+    background:#0b1728;
+    border:1px solid var(--border);
+    border-radius:13px;
+}
+
+.website-url{
+    color:#67e8f9;
+    font-size:12px;
+    word-break:break-all;
+}
+
+.website-title{
+    margin-top:5px;
+    color:#cbd5e1;
+    font-size:12px;
+}
+
+.website-meta{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:9px;
+}
+
+.meta{
+    font-size:10px;
+    padding:5px 8px;
+    border-radius:999px;
+    background:#14243a;
+    color:#94a3b8;
+}
+
+.action{
+    padding:18px;
+    border-radius:15px;
+    margin-top:15px;
+    background:rgba(239,68,68,.08);
+    border:1px solid rgba(239,68,68,.18);
+}
+
+.action strong{
+    color:#fca5a5;
+}
+
+.footer{
+    text-align:center;
+    color:#475569;
+    font-size:11px;
+    padding:15px 0 30px;
+}
+
+.empty{
+    color:#64748b;
+    font-size:12px;
+}
+
+@media(max-width:900px){
+    .scanner{
+        grid-template-columns:1fr;
+    }
+
+    .result-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:650px){
+    .header{
+        align-items:flex-start;
+    }
+
+    .status-pill{
+        display:none;
+    }
+
+    .brand-title{
+        font-size:23px;
+    }
+
+    .hero{
+        padding-top:30px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .result-header{
+        flex-direction:column;
+    }
+
+    .entity-grid{
+        grid-template-columns:1fr;
+    }
+
+    .scan-stages{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:390px){
+    .brand-title{
+        font-size:21px;
+    }
+
+    .logo{
+        width:43px;
+        height:43px;
+    }
+
+    .container{
+        width:calc(100% - 18px);
+    }
+
+    .input-card,
+    .info-card,
+    .score-card,
+    .signal-card,
+    .detail-card,
+    .loading-card{
+        padding:18px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="logo">🛡️</div>
+
+            <div>
+                <div class="brand-title">SocialProtect</div>
+                <div class="brand-sub">AI Scam Intelligence Engine</div>
+            </div>
+        </div>
+
+        <div class="status-pill">
+            <span class="status-dot"></span>
+            Detection engine online
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-badge">
+            ✦ AI-powered fraud detection
+        </div>
+
+        <h1>
+            Detect scams before<br>
+            <span>they cost you.</span>
+        </h1>
+
+        <p>
+            Analyze suspicious social-media messages, screenshots,
+            payment details and websites with one intelligent scan.
+        </p>
+
+    </section>
+
+
+    <!-- SCANNER -->
+    <section class="scanner">
+
+        <div class="card input-card">
+
+            <div class="section-title">
+                <div>
+                    <h2>Scan suspicious content</h2>
+                    <p>Paste a message or upload a screenshot.</p>
+                </div>
+            </div>
+
+            <label class="label">Platform</label>
+
+            <div class="select-wrap">
+
+                <select id="platform">
+                    <option>Instagram</option>
+                    <option>WhatsApp</option>
+                    <option>Telegram</option>
+                    <option>Facebook</option>
+                    <option>X</option>
+                </select>
+
+            </div>
+
+            <label class="label">
+                Message or post content
+            </label>
+
+            <textarea
+                id="text"
+                maxlength="12000"
+                placeholder="Paste the suspicious message, post, comment or website link here..."
+            ></textarea>
+
+            <div class="text-tools">
+                <span>AI analyzes context, entities and scam signals.</span>
+                <span id="counter">0 / 12000</span>
+            </div>
+
+
+            <div
+                class="drop-zone"
+                id="dropZone"
+            >
+
+                <div class="upload-icon">🖼️</div>
+
+                <div class="drop-title">
+                    Drop a screenshot here or click to upload
+                </div>
+
+                <div class="drop-sub">
+                    PNG, JPG, JPEG • Screenshot analysis + QR detection
+                </div>
+
+                <div
+                    class="file-name"
+                    id="fileName"
+                ></div>
+
+            </div>
+
+            <input
+                id="fileInput"
+                type="file"
+                accept="image/png,image/jpeg,image/jpg,image/webp"
+            >
+
+
+            <button
+                class="scan-btn"
+                id="scanBtn"
+                type="button"
+            >
+                🔍 Analyze for Scam
+            </button>
+
+
+            <div class="examples">
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="loadExample('task')"
+                >
+                    Task scam example
+                </button>
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="loadExample('investment')"
+                >
+                    Investment example
+                </button>
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="loadExample('website')"
+                >
+                    Suspicious website
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURES -->
+        <aside class="card info-card">
+
+            <div class="section-title">
+                <div>
+                    <h2>What SocialProtect checks</h2>
+                    <p>Multiple signals, one decision.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🧠</div>
+
+                <div>
+                    <h3>AI reasoning</h3>
+                    <p>
+                        Understands scam patterns and context
+                        instead of relying only on keywords.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">💳</div>
+
+                <div>
+                    <h3>Payment intelligence</h3>
+                    <p>
+                        Extracts UPI identifiers, phone numbers
+                        and payment-related signals.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🌐</div>
+
+                <div>
+                    <h3>Website inspection</h3>
+                    <p>
+                        Detects URLs shared in social posts and
+                        inspects accessible website evidence.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🔗</div>
+
+                <div>
+                    <h3>Scam campaign links</h3>
+                    <p>
+                        Connects known entities through the
+                        SocialProtect intelligence graph.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- LOADING -->
+    <section
+        class="card loading-card"
+        id="loadingCard"
+    >
+
+        <div class="loading-top">
+
+            <div class="loading-title" id="loadingTitle">
+                Preparing intelligence scan...
+            </div>
+
+            <div
+                class="loading-percent"
+                id="loadingPercent"
+            >
+                0%
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+        </div>
+
+        <div class="scan-stages">
+
+            <div
+                class="stage active"
+                id="stage1"
+            >
+                Extracting
+            </div>
+
+            <div
+                class="stage"
+                id="stage2"
+            >
+                Inspecting
+            </div>
+
+            <div
+                class="stage"
+                id="stage3"
+            >
+                Reasoning
+            </div>
+
+            <div
+                class="stage"
+                id="stage4"
+            >
+                Finalizing
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ERROR -->
+    <div
+        class="error"
+        id="errorBox"
+    ></div>
+
+
+    <!-- RESULTS -->
+    <section
+        class="card results"
+        id="results"
+    >
+
+        <div class="result-header">
+
+            <div class="result-heading">
+                <h2>Scan completed</h2>
+                <p>
+                    SocialProtect analyzed the submitted evidence.
+                </p>
+            </div>
+
+            <div
+                id="verdict"
+                class="verdict"
+            >
+                UNKNOWN
+            </div>
+
+        </div>
+
+
+        <div class="result-grid">
+
+            <!-- SCORE -->
+            <div class="card score-card">
+
+                <div class="score-label">
+                    RISK SCORE
+                </div>
+
+                <div class="score-row">
+
+                    <div
+                        class="score-number"
+                        id="score"
+                    >
+                        0
+                    </div>
+
+                    <div class="score-max">
+                        / 100
+                    </div>
+
+                </div>
+
+                <div class="score-track">
+                    <div
+                        class="score-fill"
+                        id="scoreFill"
+                    ></div>
+                </div>
+
+            </div>
+
+
+            <!-- SCAM TYPE -->
+            <div class="card signal-card">
+
+                <div class="signal-title">
+                    DETECTED SCAM TYPE
+                </div>
+
+                <div
+                    class="signal-value"
+                    id="scamType"
+                >
+                    Unknown
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- REASON -->
+        <div
+            class="card detail-card"
+            style="margin-top:20px"
+        >
+
+            <h3>Why SocialProtect flagged it</h3>
+
+            <p id="reason">
+                —
+            </p>
+
+        </div>
+
+
+        <!-- EVIDENCE -->
+        <div
+            class="card detail-card"
+            style="margin-top:20px"
+        >
+
+            <h3>Evidence detected</h3>
+
+            <ul
+                class="evidence-list"
+                id="evidenceList"
+            >
+            </ul>
+
+        </div>
+
+
+        <!-- ENTITIES -->
+        <div
+            class="card detail-card"
+            style="margin-top:20px"
+        >
+
+            <h3>Extracted intelligence</h3>
+
+            <div class="entity-grid">
+
+                <div class="entity">
+                    <div class="entity-label">
+                        UPI ID
+                    </div>
+
+                    <div
+                        class="entity-value"
+                        id="upi"
+                    >
+                        None detected
+                    </div>
+                </div>
+
+                <div class="entity">
+                    <div class="entity-label">
+                        Phone numbers
+                    </div>
+
+                    <div
+                        class="entity-value"
+                        id="phones"
+                    >
+                        None detected
+                    </div>
+                </div>
+
+                <div class="entity">
+                    <div class="entity-label">
+                        Social handles
+                    </div>
+
+                    <div
+                        class="entity-value"
+                        id="handles"
+                    >
+                        None detected
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEBSITES -->
+        <div
+            class="card detail-card"
+            style="margin-top:20px"
+        >
+
+            <h3>Website intelligence</h3>
+
+            <div
+                class="website-list"
+                id="websiteList"
+            >
+                <div class="empty">
+                    No website detected.
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ACTION -->
+        <div
+            class="action"
+            id="actionBox"
+            style="margin-top:20px"
+        >
+
+            <strong>Recommended action</strong>
+
+            <p
+                id="action"
+                style="margin:8px 0 0;color:#cbd5e1;font-size:13px;line-height:1.65"
+            >
+                —
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        SocialProtect • AI-powered scam intelligence • Detection is advisory and should be independently verified.
+    </footer>
+
+</div>
+
+
+<script>
+
+const API = "http://127.0.0.1:8000";
+
+const textInput =
+    document.getElementById("text");
+
+const fileInput =
+    document.getElementById("fileInput");
+
+const dropZone =
+    document.getElementById("dropZone");
+
+const fileName =
+    document.getElementById("fileName");
+
+const scanButton =
+    document.getElementById("scanBtn");
+
+
+textInput.addEventListener(
+    "input",
+    function(){
+
+        document.getElementById("counter").innerText =
+            `${this.value.length} / 12000`;
+
+    }
+);
+
+
+fileInput.addEventListener(
+    "change",
+    function(){
+
+        if(this.files && this.files.length){
+
+            fileName.innerText =
+                "✓ " + this.files[0].name;
+
+        }else{
+
+            fileName.innerText = "";
+
+        }
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   FILE PICKER
+--------------------------------------------------------- */
+
+dropZone.addEventListener(
+    "click",
+    function(){
+
+        fileInput.click();
+
+    }
+);
+
+
+dropZone.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key === "Enter" ||
+            e.key === " "
+        ){
+
+            e.preventDefault();
+
+            fileInput.click();
+
+        }
+
+    }
+);
+
+
+dropZone.setAttribute(
+    "tabindex",
+    "0"
+);
+
+
+/* ---------------------------------------------------------
+   DRAG & DROP
+--------------------------------------------------------- */
+
+["dragenter","dragover"].forEach(
+    eventName => {
+
+        dropZone.addEventListener(
+            eventName,
+            function(e){
+
+                e.preventDefault();
+
+                dropZone.classList.add(
+                    "dragging"
+                );
+
+            }
+        );
+
+    }
+);
+
+
+["dragleave","drop"].forEach(
+    eventName => {
+
+        dropZone.addEventListener(
+            eventName,
+            function(e){
+
+                e.preventDefault();
+
+                dropZone.classList.remove(
+                    "dragging"
+                );
+
+            }
+        );
+
+    }
+);
+
+
+dropZone.addEventListener(
+    "drop",
+    function(e){
+
+        const files =
+            e.dataTransfer.files;
+
+        if(
+            files &&
+            files.length
+        ){
+
+            const file =
+                files[0];
+
+            if(
+                !file.type.startsWith(
+                    "image/"
+                )
+            ){
+
+                showError(
+                    "Please upload an image file."
+                );
+
+                return;
+
+            }
+
+            const transfer =
+                new DataTransfer();
+
+            transfer.items.add(
+                file
+            );
+
+            fileInput.files =
+                transfer.files;
+
+            fileName.innerText =
+                "✓ " + file.name;
+
+        }
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   EXAMPLES
+--------------------------------------------------------- */
+
+function loadExample(type){
+
+    if(type === "task"){
+
+        textInput.value =
+`🌟 Work from Home Opportunity! 🌟
+Earn ₹3000 to ₹5000 daily just by liking Instagram reels and YouTube videos!
+No experience needed.
+Pay a refundable ₹500 security deposit via UPI to activate your account.
+Hurry, only 5 slots left!
+UPI: earnquick99@okaxis
+WhatsApp: +919876543210`;
+
+    }
+
+    if(type === "investment"){
+
+        textInput.value =
+`Exclusive investment opportunity!
+Invest ₹5,000 today and receive guaranteed ₹50,000 within 24 hours.
+Limited seats available.
+Send the registration amount through UPI to activate your VIP account.`;
+
+    }
+
+    if(type === "website"){
+
+        textInput.value =
+`Congratulations! You have been selected for a reward.
+Claim your prize immediately at:
+https://example.com/claim-prize`;
+
+    }
+
+    document.getElementById("counter").innerText =
+        `${textInput.value.length} / 12000`;
+
+    textInput.focus();
+
+}
+
+
+/* ---------------------------------------------------------
+   ERROR
+--------------------------------------------------------- */
+
+function showError(message){
+
+    const box =
+        document.getElementById(
+            "errorBox"
+        );
+
+    box.innerText =
+        message;
+
+    box.style.display =
+        "block";
+
+    box.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+
+/* ---------------------------------------------------------
+   LOADING
+--------------------------------------------------------- */
+
+let progressTimer = null;
+
+function startLoading(){
+
+    const card =
+        document.getElementById(
+            "loadingCard"
+        );
+
+    const progress =
+        document.getElementById(
+            "progressBar"
+        );
+
+    const percent =
+        document.getElementById(
+            "loadingPercent"
+        );
+
+    const title =
+        document.getElementById(
+            "loadingTitle"
+        );
+
+    card.style.display = "block";
+
+    progress.style.width = "0%";
+    percent.innerText = "0%";
+
+    let value = 0;
+
+    const stages = [
+        {
+            at:0,
+            text:"Extracting entities..."
+        },
+        {
+            at:30,
+            text:"Inspecting links and evidence..."
+        },
+        {
+            at:58,
+            text:"AI analyzing scam patterns..."
+        },
+        {
+            at:82,
+            text:"Building final risk assessment..."
+        }
+    ];
+
+    progressTimer =
+        setInterval(
+            function(){
+
+                if(value < 90){
+
+                    value +=
+                        Math.random() * 5;
+
+                    value =
+                        Math.min(
+                            value,
+                            90
+                        );
+
+                    progress.style.width =
+                        value + "%";
+
+                    percent.innerText =
+                        Math.round(value) + "%";
+
+                    let current =
+                        stages[0];
+
+                    for(
+                        const stage of stages
+                    ){
+
+                        if(
+                            value >=
+                            stage.at
+                        ){
+
+                            current =
+                                stage;
+
+                        }
+
+                    }
+
+                    title.innerText =
+                        current.text;
+
+                    updateStages(
+                        value
+                    );
+
+                }
+
+            },
+            220
+        );
+
+}
+
+
+function updateStages(value){
+
+    const stageElements = [
+        document.getElementById("stage1"),
+        document.getElementById("stage2"),
+        document.getElementById("stage3"),
+        document.getElementById("stage4")
+    ];
+
+    const thresholds = [
+        5,
+        32,
+        60,
+        83
+    ];
+
+    stageElements.forEach(
+        (element,index) => {
+
+            element.classList.remove(
+                "active",
+                "done"
+            );
+
+            if(
+                value >=
+                thresholds[index]
+            ){
+
+                element.classList.add(
+                    "done"
+                );
+
+            }else if(
+                index === 0 ||
+                value >=
+                thresholds[index] - 8
+            ){
+
+                element.classList.add(
+                    "active"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+function finishLoading(){
+
+    if(progressTimer){
+
+        clearInterval(
+            progressTimer
+        );
+
+        progressTimer = null;
+
+    }
+
+    document.getElementById(
+        "progressBar"
+    ).style.width = "100%";
+
+    document.getElementById(
+        "loadingPercent"
+    ).innerText = "100%";
+
+    document.getElementById(
+        "loadingTitle"
+    ).innerText = "Scan complete";
+
+    updateStages(100);
+
+    setTimeout(
+        function(){
+
+            document.getElementById(
+                "loadingCard"
+            ).style.display =
+                "none";
+
+        },
+        500
+    );
+
+}
+
+
+/* ---------------------------------------------------------
+   SCAN
+--------------------------------------------------------- */
+
+scanButton.addEventListener(
+    "click",
+    scanScam
+);
+
+
+async function scanScam(){
+
+    const text =
+        textInput.value.trim();
+
+    const platform =
+        document.getElementById(
+            "platform"
+        ).value;
+
+    const image =
+        fileInput.files[0];
+
+
+    document.getElementById(
+        "errorBox"
+    ).style.display =
+        "none";
+
+    document.getElementById(
+        "results"
+    ).style.display =
+        "none";
+
+
+    if(
+        !text &&
+        !image
+    ){
+
+        showError(
+            "Paste a suspicious message or upload a screenshot first."
+        );
+
+        return;
+
+    }
+
+
+    const form =
+        new FormData();
+
+    form.append(
+        "social_text",
+        text
+    );
+
+    form.append(
+        "platform",
+        platform
+    );
+
+    if(image){
+
+        form.append(
+            "image",
+            image
+        );
+
+    }
+
+
+    scanButton.disabled = true;
+
+    scanButton.innerText =
+        "⏳ Analyzing...";
+
+
+    startLoading();
+
+
+    try{
+
+        const response =
+            await fetch(
+                `${API}/scan`,
+                {
+                    method:"POST",
+                    body:form
+                }
+            );
+
+
+        let data;
+
+        try{
+
+            data =
+                await response.json();
+
+        }catch{
+
+            throw new Error(
+                "The backend returned an invalid response."
+            );
+
+        }
+
+
+        if(!response.ok){
+
+            throw new Error(
+                data.detail ||
+                "Scam scan failed."
+            );
+
+        }
+
+
+        if(!data.ai_analysis){
+
+            throw new Error(
+                "The backend returned no AI analysis."
+            );
+
+        }
+
+
+        finishLoading();
+
+        renderResults(
+            data
+        );
+
+
+    }catch(error){
+
+        if(progressTimer){
+
+            clearInterval(
+                progressTimer
+            );
+
+            progressTimer = null;
+
+        }
+
+        document.getElementById(
+            "loadingCard"
+        ).style.display =
+            "none";
+
+        showError(
+            error.message ||
+            "Unable to connect to SocialProtect backend."
+        );
+
+    }finally{
+
+        scanButton.disabled = false;
+
+        scanButton.innerText =
+            "🔍 Analyze for Scam";
+
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   RESULT RENDERING
+--------------------------------------------------------- */
+
+function renderResults(data){
+
+    const result =
+        document.getElementById(
+            "results"
+        );
+
+    const ai =
+        data.ai_analysis ||
+        {};
+
+
+    result.style.display =
+        "block";
+
+
+    /* VERDICT */
+
+    const verdict =
+        document.getElementById(
+            "verdict"
+        );
+
+    const verdictText =
+        String(
+            ai.verdict ||
+            "UNKNOWN"
+        ).toUpperCase();
+
+
+    verdict.innerText =
+        verdictText;
+
+
+    verdict.className =
+        "verdict";
+
+
+    if(verdictText === "SCAM"){
+
+        verdict.classList.add(
+            "scam"
+        );
+
+    }else if(
+        verdictText ===
+        "HIGH_RISK"
+    ){
+
+        verdict.classList.add(
+            "high"
+        );
+
+    }else if(
+        verdictText ===
+        "SUSPICIOUS"
+    ){
+
+        verdict.classList.add(
+            "suspicious"
+        );
+
+    }else{
+
+        verdict.classList.add(
+            "safe"
+        );
+
+    }
+
+
+    /* SCORE */
+
+    const score =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                Number(
+                    ai.risk_score ||
+                    0
+                )
+            )
+        );
+
+
+    document.getElementById(
+        "score"
+    ).innerText =
+        "0";
+
+
+    setTimeout(
+        () => {
+
+            animateNumber(
+                document.getElementById(
+                    "score"
+                ),
+                0,
+                score,
+                850
+            );
+
+            document.getElementById(
+                "scoreFill"
+            ).style.width =
+                score + "%";
+
+        },
+        80
+    );
+
+
+    /* TYPE */
+
+    document.getElementById(
+        "scamType"
+    ).innerText =
+        ai.scam_type ||
+        "Unknown";
+
+
+    /* REASON */
+
+    document.getElementById(
+        "reason"
+    ).innerText =
+        ai.reason ||
+        "No explanation was returned.";
+
+
+    /* ACTION */
+
+    document.getElementById(
+        "action"
+    ).innerText =
+        ai.recommended_action ||
+        "Perform independent verification before taking action.";
+
+
+    /* EVIDENCE */
+
+    const evidenceList =
+        document.getElementById(
+            "evidenceList"
+        );
+
+    evidenceList.innerHTML =
+        "";
+
+    const evidence =
+        Array.isArray(
+            ai.evidence
+        )
+            ? ai.evidence
+            : [];
+
+
+    if(
+        evidence.length === 0
+    ){
+
+        const li =
+            document.createElement(
+                "li"
+            );
+
+        li.innerText =
+            "No specific evidence items were returned.";
+
+        evidenceList.appendChild(
+            li
+        );
+
+    }else{
+
+        evidence.forEach(
+            item => {
+
+                const li =
+                    document.createElement(
+                        "li"
+                    );
+
+                li.innerText =
+                    "✓ " + item;
+
+                evidenceList.appendChild(
+                    li
+                );
+
+            }
+        );
+
+    }
+
+
+    /* UPI */
+
+    document.getElementById(
+        "upi"
+    ).innerText =
+        data.detected_vpa ||
+        "None detected";
+
+
+    /* PHONES */
+
+    document.getElementById(
+        "phones"
+    ).innerText =
+        Array.isArray(
+            data.phone_numbers
+        ) &&
+        data.phone_numbers.length
+            ? data.phone_numbers.join(", ")
+            : "None detected";
+
+
+    /* HANDLES */
+
+    const handles =
+        data.social_handles ||
+        data.telegram_handles ||
+        [];
+
+    document.getElementById(
+        "handles"
+    ).innerText =
+        Array.isArray(handles) &&
+        handles.length
+            ? handles.join(", ")
+            : "None detected";
+
+
+    /* WEBSITES */
+
+    renderWebsites(
+        data.website_analysis,
+        data.detected_urls
+    );
+
+
+    result.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
+
+/* ---------------------------------------------------------
+   WEBSITE RESULTS
+--------------------------------------------------------- */
+
+function renderWebsites(
+    websites,
+    detectedUrls
+){
+
+    const container =
+        document.getElementById(
+            "websiteList"
+        );
+
+    container.innerHTML =
+        "";
+
+
+    if(
+        Array.isArray(websites) &&
+        websites.length
+    ){
+
+        websites.forEach(
+            site => {
+
+                addWebsiteCard(
+                    container,
+                    site
+                );
+
+            }
+        );
+
+        return;
+
+    }
+
+
+    if(
+        Array.isArray(detectedUrls) &&
+        detectedUrls.length
+    ){
+
+        detectedUrls.forEach(
+            url => {
+
+                addWebsiteCard(
+                    container,
+                    {
+                        url:url,
+                        title:"Website detected",
+                        status:null,
+                        https:url
+                            .toLowerCase()
+                            .startsWith(
+                                "https://"
+                            ),
+                        redirected:false
+                    }
+                );
+
+            }
+        );
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        '<div class="empty">No website detected in this scan.</div>';
+
+}
+
+
+function addWebsiteCard(
+    container,
+    site
+){
+
+    const item =
+        document.createElement(
+            "div"
+        );
+
+    item.className =
+        "website";
+
+
+    const url =
+        document.createElement(
+            "div"
+        );
+
+    url.className =
+        "website-url";
+
+    url.innerText =
+        site.url ||
+        "Unknown URL";
+
+
+    const title =
+        document.createElement(
+            "div"
+        );
+
+    title.className =
+        "website-title";
+
+    title.innerText =
+        site.title ||
+        "No page title available";
+
+
+    const meta =
+        document.createElement(
+            "div"
+        );
+
+    meta.className =
+        "website-meta";
+
+
+    const status =
+        document.createElement(
+            "span"
+        );
+
+    status.className =
+        "meta";
+
+    status.innerText =
+        "Status: " +
+        (site.status ?? "N/A");
+
+
+    const protocol =
+        document.createElement(
+            "span"
+        );
+
+    protocol.className =
+        "meta";
+
+    protocol.innerText =
+        site.https
+            ? "HTTPS"
+            : "HTTP";
+
+
+    const redirect =
+        document.createElement(
+            "span"
+        );
+
+    redirect.className =
+        "meta";
+
+    redirect.innerText =
+        site.redirected
+            ? "Redirected"
+            : "Direct";
+
+
+    meta.appendChild(
+        status
+    );
+
+    meta.appendChild(
+        protocol
+    );
+
+    meta.appendChild(
+        redirect
+    );
+
+
+    item.appendChild(
+        url
+    );
+
+    item.appendChild(
+        title
+    );
+
+    item.appendChild(
+        meta
+    );
+
+
+    container.appendChild(
+        item
+    );
+
+}
+
+
+/* ---------------------------------------------------------
+   NUMBER ANIMATION
+--------------------------------------------------------- */
+
+function animateNumber(
+    element,
+    from,
+    to,
+    duration
+){
+
+    const start =
+        performance.now();
+
+
+    function frame(now){
+
+        const progress =
+            Math.min(
+                (now - start) /
+                duration,
+                1
+            );
+
+
+        const eased =
+            1 -
+            Math.pow(
+                1 - progress,
+                3
+            );
+
+
+        const value =
+            Math.round(
+                from +
+                (to - from) *
+                eased
+            );
+
+
+        element.innerText =
+            value;
+
+
+        if(
+            progress < 1
+        ){
+
+            requestAnimationFrame(
+                frame
+            );
+
+        }
+
+    }
+
+
+    requestAnimationFrame(
+        frame
+    );
+
+}
+
+
+/* ---------------------------------------------------------
+   KEYBOARD SHORTCUT
+--------------------------------------------------------- */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            (event.ctrlKey ||
+             event.metaKey) &&
+            event.key === "Enter"
+        ){
+
+            event.preventDefault();
+
+            scanScam();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
