@@ -1,58 +1,73 @@
-# ScamRadar
+# 🛡️ SocialProtect
 
-1-day MVP: a **Risk Assessment** dashboard for publicly visible Instagram profile data. It does **not** claim that an account is a scam.
+### Detect scams before they cost you.
 
-## What it does
+SocialProtect is an AI-assisted scam detection and intelligence platform designed to help users identify suspicious content shared through social media and messaging platforms.
 
-1. Validates an Instagram profile URL (or a fictional `demo:*` key).
-2. Optionally calls your Bright Data Scraper Studio collector (`c_mt3e6v7l24l35ukmg6`).
-3. Normalizes collector JSON.
-4. Runs a deterministic, explainable rule engine.
-5. Returns a 0–100 score, level, signals, and public account fields.
+It analyzes suspicious messages, screenshots, payment details, social-media information, and website links to identify common fraud patterns such as task scams, fake investment schemes, advance-fee fraud, impersonation, phishing, fake rewards, courier scams, and other social-engineering attacks.
 
-## Run locally
+> ⚠️ SocialProtect is a risk-assessment and awareness tool. Its results are advisory and should not be treated as definitive proof that a person, account, website, or organization is fraudulent.
 
-```bash
-cd %USERPROFILE%\Projects\scamradar
-copy .env.example .env.local
-npm install
-npm test
-npm run dev
-```
+---
 
-Open http://localhost:3000
+## 🚨 The Problem
 
-### Demo mode (no API key)
+Online scams are becoming increasingly convincing.
 
-Use the chips on the dashboard or POST:
+Scammers commonly use:
 
-- `demo:low` — fictional bakery
-- `demo:medium` — fictional gig pitch
-- `demo:high` — fictional forex/Telegram pitch
-- `demo:critical` — fictional wallet-claim pitch
+- Instagram and Facebook posts
+- WhatsApp and Telegram messages
+- Fake job opportunities
+- "Like and earn" task scams
+- Fake investment opportunities
+- Phishing links
+- Fake rewards and giveaways
+- Impersonation
+- QR codes and payment requests
+- UPI payment instructions
+- Urgency and limited-time offers
 
-These datasets are labeled **FICTIONAL DEMO ACCOUNT** and are not real people.
+Many users only realize something is wrong **after sending money or personal information**.
 
-### Live collector
+Traditional keyword-based detection can also miss scams because attackers continuously change their wording, links, accounts, and tactics.
 
-Set `BRIGHT_DATA_API_TOKEN` in `.env.local`. Collector ID defaults to `c_mt3e6v7l24l35ukmg6`.
+SocialProtect aims to provide an additional layer of protection before the user takes an irreversible action.
 
-```bash
-curl -X POST http://localhost:3000/api/analyze -H "Content-Type: application/json" -d "{\"url\":\"https://www.instagram.com/instagram/\"}"
-```
+---
 
-Live runs can take a few minutes while the collector finishes.
+# 💡 Our Solution
 
-## API
+SocialProtect combines multiple layers of analysis instead of relying on a single keyword or rule.
 
-`POST /api/analyze`
+A user can submit:
 
-```json
-{ "url": "https://www.instagram.com/example/" }
-```
+1. A suspicious social-media message
+2. A screenshot
+3. A payment-related message
+4. A UPI ID
+5. A phone number
+6. A social-media handle
+7. A website URL shared through social media
 
-Response includes `risk_score`, `risk_level` (`LOW|MEDIUM|HIGH|CRITICAL`), `signals`, `account`, `disclaimer`, and `data_gaps`. Missing fields are listed in `data_gaps` and are **not** invented as signals.
+The system extracts useful indicators, analyzes the context, checks relationships between known suspicious entities, and produces an understandable risk assessment.
 
-## Architecture for later
+The goal is simple:
 
-Disabled stubs live in `lib/analyzers/future.ts`: UPI, QR, phone, domain, network graph. Add a real analyzer, export it, and register it in `lib/analyzers/index.ts`.
+> **Give users useful warning signals before they pay, click, or share sensitive information.**
+
+---
+
+# ⭐ Key Features
+
+## 🧠 1. AI Scam Analysis
+
+SocialProtect uses AI-based contextual analysis to identify suspicious patterns.
+
+Instead of simply searching for words such as "scam" or "money", the system considers the overall context.
+
+For example:
+
+```text
+Earn ₹5,000 every day by liking videos.
+Pay a refundable ₹500 security deposit to activate your account.
