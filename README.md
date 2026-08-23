@@ -4,9 +4,9 @@
 
 SocialProtect is an AI-assisted scam detection and intelligence platform designed to help users identify suspicious content shared through social media and messaging platforms.
 
-It analyzes suspicious messages, screenshots, payment details, social-media information, and website links to identify common fraud patterns such as task scams, fake investment schemes, advance-fee fraud, impersonation, phishing, fake rewards, courier scams, and other social-engineering attacks.
+It combines AI analysis, entity extraction, website intelligence, Bright Data-powered scraping, and resilient detection workflows to produce an understandable risk assessment from suspicious messages, screenshots, payment information, and links.
 
->  SocialProtect is a risk-assessment and awareness tool. Its results are advisory and should not be treated as definitive proof that a person, account, website, or organization is fraudulent.
+> SocialProtect is a risk-assessment and awareness tool. Its results are advisory and should not be treated as definitive proof that a person, account, website, or organization is fraudulent.
 
 ---
 
@@ -32,13 +32,13 @@ Many users only realize something is wrong **after sending money or personal inf
 
 Traditional keyword-based detection can also miss scams because attackers continuously change their wording, links, accounts, and tactics.
 
-SocialProtect aims to provide an additional layer of protection before the user takes an irreversible action.
+SocialProtect provides an additional layer of protection before the user takes an irreversible action.
 
 ---
 
 # Our Solution
 
-SocialProtect combines multiple layers of analysis instead of relying on a single keyword or rule.
+SocialProtect combines multiple analysis layers instead of relying on a single keyword or rule.
 
 A user can submit:
 
@@ -50,38 +50,66 @@ A user can submit:
 6. A social-media handle
 7. A website URL shared through social media
 
-The system extracts useful indicators, analyzes the context, checks relationships between known suspicious entities, and produces an understandable risk assessment.
+The system extracts useful indicators, analyzes the context, inspects relevant websites, and produces an understandable risk assessment.
 
 The goal is simple:
 
 > **Give users useful warning signals before they pay, click, or share sensitive information.**
 
 ---
-## **Key Features**
 
-### **AI Scam Detection**
-Analyzes the context of suspicious messages to identify scams such as task fraud, phishing, fake investments, impersonation, fake rewards, and advance-fee scams.
+# Key Features
 
-### **Screenshot Analysis**
-Analyzes uploaded screenshots from social media, messaging apps, payment requests, job offers, investment schemes, and suspicious websites.
+### AI Scam Detection
 
-### **Payment Intelligence**
-Extracts UPI IDs, phone numbers, payment instructions, and QR-code payment information as supporting evidence.
+Analyzes the context of suspicious messages to identify scam patterns such as task fraud, phishing, fake investments, impersonation, fake rewards, and advance-fee scams.
 
-### **Website Intelligence**
-Detects URLs and analyzes available website signals, redirects, HTTPS usage, page information, and surrounding scam context.
+### Screenshot Analysis
 
-### **Scam Intelligence Graph**
-Connects UPI IDs, phone numbers, social handles, URLs, and other entities to identify relationships and potential scam campaigns.
+Allows users to upload screenshots from social media, messaging apps, payment requests, job offers, investment schemes, and suspicious websites for analysis.
 
-### **Explainable Risk Assessment**
-Provides a **0–100 risk score**, verdict, suspected scam type, detected evidence, reasoning, and recommended action.
+### Payment Intelligence
 
-### **Resilient Detection**
-Combines multiple detection layers so the assessment does not depend on a single keyword, rule, or data source.
+Extracts useful payment-related indicators such as UPI IDs, phone numbers, payment instructions, and other supporting evidence.
 
-### **Safety-First Guidance**
-Provides clear recommendations to help users avoid payments, suspicious links, OTP sharing, and other risky actions.
+### Website Intelligence
 
-### **Responsive & Fast**
-Designed for a smooth, intuitive experience across **desktop and mobile**, with interactive scanning and clearly presented results.
+Detects URLs and analyzes available website signals such as HTTPS usage, redirects, page information, and surrounding scam context.
+
+### Scam Intelligence
+
+Connects extracted entities such as UPI IDs, phone numbers, social handles, and URLs to provide additional context around suspicious activity.
+
+### Explainable Risk Assessment
+
+Produces:
+
+- **0–100 risk score**
+- Verdict
+- Detected scam type
+- Reasoning
+- Evidence
+- Extracted entities
+- Website intelligence
+- Recommended action
+
+Instead of simply saying "scam" or "safe", SocialProtect explains **why** a submission was flagged.
+
+### Resilient Detection & Self-Healing
+
+SocialProtect does not depend on a single scraping attempt.
+
+The Bright Data integration includes a recovery workflow that can automatically retry when the primary collection attempt fails.
+
+The system can demonstrate:
+
+```text
+Primary attempt
+      ↓
+Failure detected
+      ↓
+Automatic recovery / realtime retry
+      ↓
+Successful recovery
+      ↓
+Continue analysis
