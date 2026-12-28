@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: socialprotect-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main_aws:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENABLE_DEMO_FIXTURES
+        value: "false"
+      - key: DEMO_SELF_HEALING
+        value: "false"
+      - key: ENABLE_HSTS
+        value: "true"
+      - key: RETENTION_DAYS
+        value: "30"
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: CORS_ALLOW_ORIGINS
+        value: https://socialprotect-app.netlify.app,http://localhost:5173,http://127.0.0.1:5173
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: API_ADMIN_KEY
+        generateValue: true
+      - key: PRIVACY_HASH_SALT
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: BRIGHTDATA_API_KEY
+        sync: false
+      - key: BRIGHTDATA_COLLECTOR_ID
+        sync: false
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: GOOGLE_WEB_RISK_API_KEY
+        sync: false
+      - key: ABUSEIPDB_API_KEY
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false

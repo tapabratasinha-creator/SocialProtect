@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+__pycache__
+*.py[cod]
+.venv
+venv
+
+# Build output
+dist
+dist-ssr
+*.local
+
+# Environment files & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Local SQLite database & generated artifacts
+backend/socialprotect_local.db
+backend/selectors.json
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Netlify local link state
+.netlify
